@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Bears Tamalas · Orders & Manager Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --milk:#06080C; --paper:#0D1016; --ink:#F3F5F8; --ink-soft:#A7AFBC;
+    --pink:#8A39FF; --pink-deep:#6B25D0; --pink-wash:rgba(138,57,255,.12);
+    --matcha:#19D2E3; --matcha-deep:#73F0FF; --gold:#D19A73;
+    --line:#1D2330; --shadow:0 10px 28px rgba(0,0,0,.42); --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Quicksand',sans-serif;
+    background:
+      radial-gradient(circle at 14% 10%, rgba(25,210,227,.18) 0, transparent 30%),
+      radial-gradient(circle at 86% 14%, rgba(138,57,255,.16) 0, transparent 28%),
+      radial-gradient(circle at 82% 86%, rgba(25,210,227,.10) 0, transparent 24%),
+      linear-gradient(180deg,#05070A 0%,#07090D 45%,#05070A 100%);
+    color:var(--ink); min-height:100vh;
+    padding:28px clamp(14px,4vw,48px) 80px;
+  }
+  header{max-width:1180px;margin:0 auto 22px}
+  .brand{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+  .cat-badge{
+    width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg, rgba(25,210,227,.16), rgba(138,57,255,.18));
+    display:grid;place-items:center;font-size:30px;border:1.5px solid rgba(25,210,227,.45); box-shadow:0 0 20px rgba(25,210,227,.12);
+    animation:bob 3.5s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+  @media (prefers-reduced-motion:reduce){.cat-badge{animation:none}}
+  h1{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.05;letter-spacing:.5px}
+  h1 .uwu{background:linear-gradient(90deg,var(--matcha),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{color:var(--ink-soft);font-weight:600;font-size:.95rem;margin-top:2px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+
+  .brand-copy{display:flex;align-items:flex-start;gap:14px;min-width:0}
+  .brand-stack{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .brand-kicker{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;background:rgba(13,16,22,.92);border:1px solid rgba(25,210,227,.22);color:var(--matcha);font:700 .72rem 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+  .brand-kicker::before{content:"♥";font-size:.9rem;line-height:1;color:#B684FF}
+  .brand-title-wrap{display:flex;flex-direction:column;gap:4px}
+  .brand-title-wrap h1{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+  .brand-title-wrap #pageTitle{color:#E7EDF4;font-size:.62em;letter-spacing:.14em;text-transform:uppercase}
+  .brand-art{min-width:260px;padding:14px 16px;border-radius:20px;border:1.5px solid var(--line);background:linear-gradient(180deg,rgba(12,16,23,.98),rgba(10,13,19,.98));box-shadow:0 10px 26px rgba(0,0,0,.26);position:relative;overflow:hidden}
+  .brand-art::before{content:"";position:absolute;inset:-30% auto auto -10%;width:180px;height:180px;background:radial-gradient(circle,rgba(25,210,227,.18),transparent 68%);pointer-events:none}
+  .brand-art::after{content:"";position:absolute;inset:auto -8% -45% auto;width:220px;height:220px;background:radial-gradient(circle,rgba(138,57,255,.18),transparent 68%);pointer-events:none}
+  .brand-splash{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand-splash-text{display:flex;flex-direction:column;gap:4px}
+  .brand-splash-top{font:700 .72rem 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#A7AFBC}
+  .brand-splash-main{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.7rem;line-height:1;background:linear-gradient(90deg,var(--matcha),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px rgba(25,210,227,.12),0 0 20px rgba(138,57,255,.12)}
+  .brand-splash-sub{font:700 .78rem 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#D6BAFF}
+  .brand-bear{width:64px;height:64px;border-radius:18px;border:1px solid rgba(25,210,227,.24);display:grid;place-items:center;background:linear-gradient(135deg,rgba(25,210,227,.12),rgba(138,57,255,.16));font-size:1.9rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+  .brand-note{position:relative;z-index:1;margin-top:10px;font:700 .66rem 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#A7AFBC}
+  .uwu{ text-shadow:0 0 22px rgba(25,210,227,.10),0 0 24px rgba(138,57,255,.18) }
+  @media(max-width:980px){.brand{align-items:flex-start}.brand-art{width:100%}}
+  @media(max-width:640px){.brand-copy{align-items:center}.brand-title-wrap h1{flex-direction:column;align-items:flex-start;gap:4px}.brand-art{min-width:0;width:100%}}
+
+  .toolbar{max-width:1180px;margin:0 auto 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(9,12,18,.72);backdrop-filter:blur(8px)}
+  .toolbar .hint{font-size:.8rem;color:var(--ink-soft);font-weight:600}
+  .toggle{
+    border:1.5px solid var(--line);background:rgba(13,16,22,.96);color:var(--ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,.02);
+    font:700 .82rem 'Quicksand',sans-serif;border-radius:99px;padding:8px 16px;cursor:pointer;
+    transition:background .15s;
+  }
+  .toggle:hover{background:rgba(138,57,255,.14); border-color:rgba(138,57,255,.45)}
+  .toggle.on{background:linear-gradient(90deg,var(--matcha),var(--pink));border-color:transparent;color:#061015}
+  .toggle:focus-visible{outline:3px solid rgba(25,210,227,.45);outline-offset:2px}
+  .spacer{flex:1}
+
+  .layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 350px;gap:26px;align-items:start}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+
+  .cat-section{margin-bottom:30px}
+  .cat-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .cat-head h2{font-family:'Baloo 2',cursive;font-weight:700;font-size:1.25rem;letter-spacing:.12em;text-transform:uppercase;color:#E7EDF4}
+  .cat-head .rule{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--line),transparent)}
+  .cat-emoji{font-size:1.3rem}
+
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+  .card{
+    background:linear-gradient(180deg,rgba(12,16,23,.98),rgba(10,13,19,.98));border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:14px 14px 12px;box-shadow:0 8px 20px rgba(0,0,0,.22);
+    transition:border-color .18s, box-shadow .18s, transform .18s;
+  }
+  .card.active{border-color:rgba(25,210,227,.78);box-shadow:0 0 0 1px rgba(25,210,227,.18),0 12px 28px rgba(0,0,0,.38),0 0 22px rgba(138,57,255,.12);transform:translateY(-2px)}
+  .card.special{border-style:dashed;border-color:rgba(209,154,115,.65)}
+  .card.special.active{border-color:var(--gold);box-shadow:0 0 0 1px rgba(209,154,115,.18),0 12px 28px rgba(0,0,0,.38)}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .card h3{font-family:'Baloo 2',cursive;font-weight:700;font-size:1.02rem;line-height:1.2}
+  .price-tag{font:600 .82rem 'IBM Plex Mono',monospace;color:var(--matcha);background:rgba(25,210,227,.10);border:1px solid rgba(25,210,227,.22);border-radius:8px;padding:3px 7px;white-space:nowrap}
+  .card.special .price-tag{color:var(--gold);background:rgba(209,154,115,.12);border-color:rgba(209,154,115,.28)}
+  .price-edit{display:none;align-items:center;gap:4px;font:600 .8rem 'IBM Plex Mono',monospace;color:var(--matcha)}
+  body.pricing .price-edit{display:flex}
+  body.pricing .price-tag{display:none}
+  .price-edit input{width:78px;border:1.5px solid rgba(25,210,227,.35);border-radius:8px;padding:4px 6px;font:600 .8rem 'IBM Plex Mono',monospace;color:var(--ink);background:#0B1017;text-align:right}
+  .price-edit input:focus{outline:3px solid var(--matcha);outline-offset:1px}
+  .card .ing{color:var(--ink-soft);font-size:.78rem;font-weight:600;margin:6px 0 12px;line-height:1.5}
+  .stepper{display:flex;align-items:center;gap:10px}
+  .stepper button{
+    width:34px;height:34px;border-radius:12px;border:none;cursor:pointer;
+    font-family:'Baloo 2',cursive;font-size:1.25rem;font-weight:700;line-height:1;
+    background:rgba(138,57,255,.14);color:var(--matcha);border:1px solid rgba(138,57,255,.22);transition:background .15s, transform .1s, border-color .15s, color .15s;
+  }
+  .stepper button:hover{background:linear-gradient(90deg,var(--matcha),var(--pink));color:#061015;border-color:transparent}
+  .stepper button:active{transform:scale(.9)}
+  .stepper button:focus-visible{outline:3px solid var(--matcha);outline-offset:2px}
+  .stepper input{
+    width:56px;text-align:center;border:1.5px solid var(--line);border-radius:12px;
+    padding:7px 4px;font:600 1rem 'Quicksand',sans-serif;color:var(--ink);background:#0A0F14;
+  }
+  .stepper input:focus{outline:3px solid rgba(138,57,255,.32);outline-offset:1px;border-color:var(--pink)}
+
+  .receipt-wrap{position:sticky;top:20px}
+  @media(max-width:900px){.receipt-wrap{position:static}}
+  .receipt{
+    background:linear-gradient(180deg,rgba(13,16,22,.98),rgba(10,12,17,.98));font-family:'IBM Plex Mono',monospace;border-radius:16px;
+    border:1.5px solid var(--line); box-shadow:0 14px 34px rgba(0,0,0,.38);padding:22px 20px 30px;position:relative;
+  }
+  .receipt::after{display:none}
+  .receipt h2{font-weight:700;font-size:.95rem;text-align:center;letter-spacing:3px;text-transform:uppercase;color:#E9F7FB}
+  .receipt .sub{text-align:center;font-size:.68rem;color:var(--ink-soft);letter-spacing:2px;margin-top:3px;text-transform:uppercase}
+  .dashes{border:none;border-top:1.5px dashed var(--line);margin:13px 0}
+  .field-row{display:flex;align-items:baseline;gap:8px;margin-top:10px;font-size:.78rem}
+  .field-row label{color:var(--ink-soft);letter-spacing:1px;text-transform:uppercase;font-size:.66rem;min-width:70px}
+  .field-row input{
+    flex:1;border:none;border-bottom:1.5px dashed rgba(25,210,227,.18);background:transparent;
+    font:600 .82rem 'IBM Plex Mono',monospace;color:var(--matcha);padding:2px 2px 4px;min-width:0;
+  }
+  .field-row input::placeholder{color:#667082;font-weight:400}
+  .field-row input:focus{outline:none;border-bottom-color:var(--pink)}
+  .r-sect{font-size:.66rem;letter-spacing:1.5px;color:var(--ink-soft);margin:2px 0 5px;text-transform:uppercase}
+  .r-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.78rem;padding:3px 0}
+  .r-line .dots{flex:1;border-bottom:1.5px dotted var(--line);transform:translateY(-3px)}
+  .r-line .qty{font-weight:600;color:var(--pink)}
+  .r-line .money{font-weight:600;color:var(--matcha)}
+  .r-note{font-size:.64rem;color:var(--ink-soft);padding-left:2px}
+  .r-empty{text-align:center;color:var(--ink-soft);font-size:.78rem;padding:18px 6px;line-height:1.7}
+  .r-total{display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;letter-spacing:.5px;padding:2px 0}
+  .r-total.grand{font-size:.95rem;color:var(--matcha)}
+  .r-foot{text-align:center;font-size:.68rem;color:var(--ink-soft);margin-top:14px;letter-spacing:1px}
+  .r-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .btn{
+    flex:1;border:none;cursor:pointer;border-radius:12px;padding:10px 8px;
+    font:700 .82rem 'Quicksand',sans-serif;letter-spacing:.4px;transition:transform .1s, opacity .15s;
+    min-width:110px;
+  }
+  .btn:active{transform:scale(.96)}
+  .btn:focus-visible{outline:3px solid var(--matcha);outline-offset:2px}
+  .btn-log{background:linear-gradient(90deg,var(--matcha),var(--pink));color:#081018;flex-basis:100%; box-shadow:0 6px 18px rgba(0,0,0,.24)}
+  .btn-log:hover{filter:brightness(1.05)}
+  .btn-copy{background:rgba(25,210,227,.16);color:var(--matcha);border:1px solid rgba(25,210,227,.26)}
+  .btn-copy:hover{background:rgba(25,210,227,.26);color:#EBFCFF}
+  .btn-clear{background:rgba(138,57,255,.12);color:#C9A6FF;border:1px solid rgba(138,57,255,.24)}
+  .btn-clear:hover{background:rgba(138,57,255,.22);color:#F3E9FF}
+  .webhook-row{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .webhook-row input{
+    border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;
+    font:500 .72rem 'IBM Plex Mono',monospace;color:var(--ink);background:#0A0F14;min-width:0;
+  }
+  .webhook-row input:focus{outline:3px solid rgba(138,57,255,.28);outline-offset:1px;border-color:var(--pink)}
+  .btn-discord{background:#5865F2;color:#fff}
+  .btn-discord:hover{background:#4552D9}
+  .btn-discord:disabled{opacity:.6;cursor:wait}
+  .webhook-hint{font-size:.62rem;color:var(--ink-soft);text-align:center;letter-spacing:.3px}
+
+  /* ---------- MANAGER VIEW ---------- */
+  #managerView{display:none;max-width:1180px;margin:0 auto}
+  body.manager #orderView{display:none}
+  body.manager #managerView{display:block}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:26px}
+  .stat{
+    background:linear-gradient(180deg,rgba(12,16,23,.98),rgba(10,13,19,.98));border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:0 8px 20px rgba(0,0,0,.22);
+  }
+  .stat .label{font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .stat .value{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.7rem;color:var(--pink);line-height:1.2;margin-top:4px}
+  .stat .value.green{color:var(--matcha)}
+  .panel{
+    background:linear-gradient(180deg,rgba(12,16,23,.98),rgba(10,13,19,.98));border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:0 8px 20px rgba(0,0,0,.22);margin-bottom:22px;overflow-x:auto;
+  }
+  .panel h3{font-family:'Baloo 2',cursive;font-weight:700;font-size:1.1rem;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;font-size:.8rem}
+  th{
+    text-align:left;font-size:.64rem;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--ink-soft);padding:6px 10px;border-bottom:2px solid var(--line);white-space:nowrap;
+  }
+  th.num, td.num{text-align:right}
+  td{padding:7px 10px;border-bottom:1px solid #FBEEF3;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td .money{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--matcha)}
+  .bar{height:8px;border-radius:99px;background:rgba(138,57,255,.12);overflow:hidden;min-width:90px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--matcha),var(--pink));border-radius:99px}
+  .items-mini{font-size:.72rem;color:var(--ink-soft);line-height:1.5}
+  .mgr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .mgr-actions .btn{flex:0 1 auto;padding:10px 18px}
+  .btn-danger{background:rgba(138,57,255,.10);border:1.5px solid rgba(138,57,255,.28);color:#D6BAFF}
+  .btn-danger:hover{background:rgba(138,57,255,.18)}
+  .empty-log{
+    text-align:center;color:var(--ink-soft);font-weight:600;padding:40px 20px;line-height:1.8;
+    background:linear-gradient(180deg,rgba(12,16,23,.98),rgba(10,13,19,.98));border:1.5px dashed var(--line);border-radius:var(--radius);
+  }
+
+
+  /* ---------- BEARZ AROHA THEME ---------- */
+  :root{
+    --milk:#06080C; --paper:#0D1016; --ink:#F3F5F8; --ink-soft:#A7AFBC;
+    --pink:#8A39FF; --pink-deep:#6B25D0; --pink-wash:rgba(138,57,255,.12);
+    --matcha:#19D2E3; --matcha-deep:#73F0FF; --gold:#D19A73;
+    --line:#1D2330; --shadow:0 10px 28px rgba(0,0,0,.42); --radius:16px;
+  }
+  body{background:radial-gradient(circle at 14% 10%, rgba(25,210,227,.18) 0, transparent 30%),radial-gradient(circle at 86% 14%, rgba(138,57,255,.16) 0, transparent 28%),radial-gradient(circle at 82% 86%, rgba(25,210,227,.10) 0, transparent 24%),linear-gradient(180deg,#05070A 0%,#07090D 45%,#05070A 100%)}
+  .card,.stat,.panel,.receipt{background:linear-gradient(180deg,rgba(12,16,23,.98),rgba(10,13,19,.98));border-color:#1D2330;box-shadow:0 10px 28px rgba(0,0,0,.30)}
+  .receipt::after{display:none}
+  .toggle,.price-edit input,.stepper input,.field-row input,.webhook-row input{background:#0A0F14;color:var(--ink);border-color:#28303D}
+  .toggle{color:#EAF6FF}
+  .toggle:hover{background:rgba(138,57,255,.14)}
+  .card.active{border-color:rgba(25,210,227,.78);box-shadow:0 0 0 1px rgba(25,210,227,.18),0 12px 28px rgba(0,0,0,.38),0 0 22px rgba(138,57,255,.12)}
+  .price-tag{background:rgba(25,210,227,.10);color:#19D2E3}
+  .card .ing,.tagline,.toolbar .hint,.r-note,.r-empty,.r-foot,.webhook-hint,.items-mini{color:#A7AFBC}
+  th{color:#9DA7B4;border-color:#1D2330}
+  td{border-color:#171D27}
+  .bar{background:rgba(138,57,255,.12)}
+  .cat-head .rule{background:linear-gradient(90deg,rgba(25,210,227,.55),rgba(138,57,255,.25),transparent)}
+  .r-line .dots{border-color:#28303D}
+  .field-row input{border-bottom-color:#28303D}
+  .btn-clear{background:rgba(138,57,255,.12)}
+  .btn-danger{background:rgba(138,57,255,.10)}
+  .cat-badge{background:linear-gradient(135deg, rgba(25,210,227,.16), rgba(138,57,255,.18));border-color:rgba(25,210,227,.45)}
+  h1 .uwu{background:linear-gradient(90deg,var(--matcha),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+
+  .card .top{min-height:30px}
+  .price-edit input::-webkit-outer-spin-button,.price-edit input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .price-edit input{-moz-appearance:textfield}
+
+
+  /* ---------- PROFIT CALCULATOR ---------- */
+  #profitView{display:none;max-width:1180px;margin:0 auto}
+  body.profit #orderView, body.profit #managerView{display:none}
+  body.profit #profitView{display:block}
+  body.profit #viewToggle{display:none}
+  .profit-intro{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+  .profit-intro .copy{max-width:760px}
+  .profit-intro h2{font-family:'Baloo 2',cursive;font-size:1.45rem;letter-spacing:.06em;text-transform:uppercase}
+  .profit-intro p{color:var(--ink-soft);font-size:.86rem;line-height:1.6;margin-top:3px}
+  .profit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:22px}
+  .profit-stat{background:linear-gradient(180deg,rgba(12,16,23,.98),rgba(10,13,19,.98));border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+  .profit-stat .label{font-size:.66rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .profit-stat .value{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.55rem;line-height:1.2;margin-top:4px;color:var(--matcha)}
+  .profit-stat .value.purple{color:#B684FF}
+  .profit-stat .value.loss{color:#FF6F7D}
+  .cost-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:10px;margin-top:12px}
+  .cost-row{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;background:#0A0F14;border:1px solid #202735;border-radius:12px;padding:10px 11px}
+  .cost-row label{font-size:.82rem;font-weight:700;color:#E5EBF3;line-height:1.25}
+  .cost-row small{display:block;color:var(--ink-soft);font-size:.66rem;font-weight:500;margin-top:2px}
+  .cost-input-wrap{display:flex;align-items:center;gap:4px;background:#080C11;border:1px solid #28303D;border-radius:9px;padding:0 8px}
+  .cost-input-wrap span{color:var(--matcha);font:700 .76rem 'IBM Plex Mono',monospace}
+  .cost-input{width:100%;min-width:0;border:0;background:transparent;color:var(--ink);padding:7px 0;font:600 .78rem 'IBM Plex Mono',monospace;text-align:right;outline:none}
+  .cost-input:focus{color:var(--matcha)}
+  .profit-table-wrap{overflow-x:auto}
+  .profit-table{min-width:900px}
+  .profit-table td{vertical-align:middle}
+  .profit-table .recipe-detail{color:var(--ink-soft);font-size:.68rem;line-height:1.45;max-width:330px}
+  .profit-table .good{color:#5BE7D8;font-weight:800}
+  .profit-table .bad{color:#FF6F7D;font-weight:800}
+  .profit-table .neutral{color:#E7C787;font-weight:800}
+  .profit-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 8px;font-size:.68rem;font-weight:800;letter-spacing:.04em}
+  .profit-pill.good{background:rgba(25,210,227,.10);border:1px solid rgba(25,210,227,.20)}
+  .profit-pill.bad{background:rgba(255,75,95,.10);border:1px solid rgba(255,75,95,.20)}
+  .profit-pill.neutral{background:rgba(209,154,115,.10);border:1px solid rgba(209,154,115,.22)}
+  .profit-missing{margin-top:12px;padding:11px 13px;border-radius:12px;border:1px solid rgba(209,154,115,.28);background:rgba(209,154,115,.08);color:#E5C19E;font-size:.76rem;line-height:1.5;display:none}
+  .profit-note{font-size:.68rem;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-copy">
+      <div class="cat-badge" aria-hidden="true">🐻</div>
+      <div class="brand-stack">
+        <span class="brand-kicker">Aroha</span>
+        <div class="brand-title-wrap">
+          <h1><span class="uwu">El Bears Tamalas</span> <span id="pageTitle">Order Calculator</span></h1>
+          <p class="tagline" id="pageTag">pick the order — food &amp; drink prices can be edited · exact recipe quantities included</p>
+        </div>
+      </div>
+    </div>
+    <div class="brand-art" aria-hidden="true">
+      <div class="brand-splash">
+        <div class="brand-splash-text">
+          <span class="brand-splash-top">Aroha Bearz</span>
+          <span class="brand-splash-main">EL BEARS</span>
+          <span class="brand-splash-sub">TAMALAS</span>
+        </div>
+        <div class="brand-bear">🐾</div>
+      </div>
+      <div class="brand-note">Integrated into the calculator • teal • purple • copper</div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <button class="toggle" id="prepToggle" type="button">🧺 Hide raw prep</button>
+  <button class="toggle" id="priceToggle" type="button">💲 Edit prices</button>
+  <button class="toggle" id="profitToggle" type="button">💰 Profit calculator</button>
+  <span class="hint" id="toolbarHint">direct recipe ingredients + raw/base stock are calculated automatically</span>
+  <span class="spacer"></span>
+  <button class="toggle" id="viewToggle" type="button">📊 Manager overview</button>
+</div>
+
+<!-- ============ ORDER VIEW ============ -->
+<div class="layout" id="orderView">
+  <main id="menu"></main>
+
+  <aside class="receipt-wrap" aria-live="polite">
+    <div class="receipt">
+      <h2>· Order Ticket ·</h2>
+      <p class="sub">EL BEARS TAMALAS — PREP &amp; BILL</p>
+      <div class="field-row">
+        <label for="serverName">server:</label>
+        <input id="serverName" type="text" maxlength="40" placeholder="who took the order?" autocomplete="off">
+      </div>
+      <div class="field-row">
+        <label for="customerName">customer:</label>
+        <input id="customerName" type="text" maxlength="60" placeholder="who's it for?" autocomplete="off">
+      </div>
+      <div class="field-row">
+        <label for="tipAmount">tip/extra $:</label>
+        <input id="tipAmount" type="number" min="0" step="1" placeholder="0" inputmode="numeric">
+      </div>
+      <hr class="dashes">
+      <div id="orderLines"></div>
+      <div id="orderTotals"></div>
+      <hr class="dashes">
+      <p class="r-sect">Recipe ingredients needed</p>
+      <div id="ingLines"></div>
+      <div id="rawPrepBlock">
+        <hr class="dashes">
+        <p class="r-sect">Raw / base stock needed</p>
+        <div id="rawIngLines"></div>
+      </div>
+      <hr class="dashes">
+      <div class="r-total"><span>TOTAL RECIPE UNITS</span><span id="totalCount">0</span></div>
+      <div class="r-actions">
+        <button class="btn btn-log" id="logBtn" type="button">✧ Log order to overview</button>
+        <button class="btn btn-copy" id="copyBtn" type="button">Copy ticket</button>
+        <button class="btn btn-clear" id="clearBtn" type="button">Clear</button>
+      </div>
+      <div class="webhook-row">
+        <input id="webhookUrl" type="url" placeholder="paste Discord webhook URL…" autocomplete="off" spellcheck="false" aria-label="Discord webhook URL">
+        <button class="btn btn-discord" id="discordBtn" type="button">Send ticket to Discord</button>
+        <p class="webhook-hint" id="webhookHint">the URL stays in your browser — it is saved only in your browser</p>
+      </div>
+      <p class="r-foot">EL BEARS TAMALAS · CUSTOM FOOD & DRINK PRICING</p>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ PROFIT CALCULATOR ============ -->
+<div id="profitView">
+  <div class="profit-intro">
+    <div class="copy">
+      <h2>💰 Food & Drink Profit Calculator</h2>
+      <p>Enter what you pay for <strong>one unit</strong> of each raw/base ingredient. El Bears Tamalas will work out the full ingredient cost for every recipe using the prep chain, then compare it with the current selling price.</p>
+    </div>
+    <div class="mgr-actions" style="margin:0">
+      <button class="btn btn-danger" id="clearCostsBtn" type="button">Clear ingredient costs</button>
+    </div>
+  </div>
+
+  <div class="profit-grid">
+    <div class="profit-stat"><div class="label">Best profit / item</div><div class="value" id="profitBest">—</div></div>
+    <div class="profit-stat"><div class="label">Average profit / item</div><div class="value purple" id="profitAverage">—</div></div>
+    <div class="profit-stat"><div class="label">Average margin</div><div class="value" id="profitMargin">—</div></div>
+    <div class="profit-stat"><div class="label">Loss-making recipes</div><div class="value loss" id="profitLossCount">0</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>🧺 What you pay for ingredients</h3>
+    <p class="profit-note">Prices are per 1 unit/item and save automatically in this browser. Prepared ingredients such as Cooked Bacon or Pizza Dough are expanded into their raw/base items before costing.</p>
+    <div class="cost-grid" id="costGrid"></div>
+    <div class="profit-missing" id="profitMissing"></div>
+  </div>
+
+  <div class="panel profit-table-wrap">
+    <h3>📈 Profit / loss by recipe</h3>
+    <table class="profit-table">
+      <thead>
+        <tr><th>Food / Drink</th><th>Base ingredients</th><th class="num">Sell price</th><th class="num">Cost to make</th><th class="num">Profit / Loss</th><th class="num">Margin</th></tr>
+      </thead>
+      <tbody id="profitRows"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============ MANAGER VIEW ============ -->
+<div id="managerView">
+  <div class="stat-grid">
+    <div class="stat"><div class="label">Total revenue</div><div class="value green" id="statRevenue">$0</div></div>
+    <div class="stat"><div class="label">Orders logged</div><div class="value" id="statOrders">0</div></div>
+    <div class="stat"><div class="label">Items sold</div><div class="value" id="statItems">0</div></div>
+    <div class="stat"><div class="label">Top seller</div><div class="value" id="statTop" style="font-size:1.2rem">—</div></div>
+  </div>
+
+  <div class="mgr-actions">
+    <button class="btn btn-copy" id="csvBtn" type="button">⬇ Export CSV (for the sheet)</button>
+    <button class="btn btn-danger" id="wipeBtn" type="button">Clear all logged orders</button>
+  </div>
+
+  <div class="panel">
+    <h3>💁 By employee</h3>
+    <table>
+      <thead><tr><th>Employee</th><th class="num">Orders</th><th class="num">Revenue</th><th>Share</th></tr></thead>
+      <tbody id="empRows"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h3>🍰 Items sold</h3>
+    <table>
+      <thead><tr><th>Item</th><th class="num">Qty sold</th><th class="num">Revenue</th><th>Share</th></tr></thead>
+      <tbody id="itemRows"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h3>🧾 Order log</h3>
+    <table>
+      <thead><tr><th>Date</th><th>Customer</th><th>Employee</th><th>Items</th><th class="num">Amount</th></tr></thead>
+      <tbody id="logRows"></tbody>
+    </table>
+  </div>
+
+  <div class="empty-log" id="emptyLog" style="display:none">
+    no orders logged yet…<br>take an order and hit "✧ Log order to overview"
+  </div>
+</div>
+
+<script>
+const MENU = {
+  "Food 🍽️": {
+    "Nachos": {
+      price: 300,
+      desc: "Crispy, cheesy and loaded right up.",
+      ings: { "Chopped meat": 2, "Nacho Chips": 1, "Cream Cheese": 1, "Sliced Cheese": 2 }
+    },
+    "Takoz": {
+      price: 300,
+      desc: "Crispy Mexican-inspired goodness served fresh to order.",
+      ings: { "Nacho Chips": 2, "Sliced Cheese": 2, "Diced Ham": 2 }
+    },
+    "El Bears Tamalas": {
+      price: 300,
+      desc: "Soft dough packed with sausage, cheese and bacon.",
+      ings: { "Pizza Dough": 1, "Cooked Sausage": 2, "Sliced Cheese": 2, "Cooked Bacon": 1 }
+    }
+  },
+  "Drinks 🥤": {
+    "Jama-Bear Splash": {
+      price: 300,
+      desc: "Cool, fruity and refreshing with lime and watermelon.",
+      ings: { "Crushed Ice": 1, "Lime Syrup": 2, "Watermelon Syrup": 1, "Mineral Water": 2 }
+    },
+    "Orchata": {
+      price: 300,
+      desc: "Creamy, icy and loaded with cinnamon goodness.",
+      ings: { "Vanilla Syrup": 1, "Crushed Ice": 2, "Milk": 2, "Cinnamon": 1 }
+    }
+  }
+};
+
+/* Ingredient-preparation recipes visible in the supplied prep screens.
+   These let the calculator turn prepared ingredients into raw/base stock. */
+const PREP_RULES = {
+  "Raw Sausage": { "Raw Pork": 1 },
+  "Sliced Pickles": { "Pickle": 1 },
+  "Raw Bacon": { "Raw Pork": 1 },
+  "Sliced Cheese": { "Cheese Block": 1 },
+  "Cooked Bacon": { "Raw Bacon": 1 },
+  "Cut Potato": { "Potato": 1 },
+  "Sliced Strawberry": { "Strawberry": 1 },
+  "Chopped Pineapple": { "Can of Pineapple": 1 },
+  "Sliced Watermelon": { "Watermelon": 1 },
+  "Scoop of Ice Cream": { "Pint of Ice Cream": 1 },
+  "Lime Wedges": { "Lime": 1 },
+  "Tablespoon of Peanut Butter": { "Peanut Butter": 1 },
+  "Bacon Bits": { "Cooked Bacon": 1 },
+  "Crushed Wafers": { "Wafers": 1 },
+  "Cooked Sausage": { "Raw Sausage": 1 },
+  "squash_chunks": { "Butternut Squash": 1 },
+  "Grinder Bread": { "Pizza Dough": 1 },
+  "Sliced Sweet Potato": { "Sweet Potato": 1 },
+  "Sliced Tofu": { "Soya": 1 },
+  "Ice Cream Cone": { "Box of Ice Cream Cones": 1 },
+  "Sliced Apple": { "Apple": 1 },
+  "Honey": { "Jar of Honey": 1 },
+  "Sliced Pear": { "Pear": 1 },
+  "Food Dye": { "Food Dye Box": 1 },
+  "Smooth Pizza Sauce": { "Tomato": 2, "Water": 1 },
+  "Raw Burger Patty": { "Raw Cow Meat": 1 },
+  "Sliced tomato": { "Tomato": 1 },
+  "Chocolate Chips": { "Chocolate Chunks": 1 },
+  "Diced Ham": { "Raw Pork": 1 },
+  "Hamburger Bun": { "Pizza Dough": 1 },
+  "Chopped tomato": { "Tomato": 1 },
+  "Chopped Pumpkin": { "Pumpkin": 1 },
+  "Sliced Pepperoni": { "Raw Pork": 1 },
+  "Pizza Dough": { "Flour": 2, "Water": 5 },
+  "Milled Flour": { "Wheat": 1 },
+  "Sliced Pineapple": { "Pineapple": 1 },
+  "Chopped meat": { "Raw Pork": 1 },
+  "Slice of Bread": { "Pizza Dough": 1 },
+  "Chopped lettuce": { "Lettuce": 1 },
+  "Sliced Peach": { "Peach": 1 },
+  "Chopped fish": { "Fish": 1 },
+  "Chopped Green Pepper": { "Green Pepper": 1 },
+  "Chopped cucumber": { "Cucumber": 1 },
+  "Sliced Mango": { "Mango": 1 },
+  "Anchovies": { "Fish": 1 },
+  "Ginger": { "Ginger Root": 1 },
+  "Chopped potato": { "Potato": 1 },
+  "Chocolate Chunks": { "Chocolate Bar": 1 }
+};
+
+const qty = {}, price = {}, ITEMS = {};
+for (const items of Object.values(MENU))
+  for (const [item, def] of Object.entries(items)) { qty[item]=0; price[item]=def.price; ITEMS[item]=def; }
+const ITEM_ORDER = Object.keys(ITEMS);
+
+const money = n => "$" + n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const store = {
+  get(k, fb){ try { const v = localStorage.getItem(k); return v === null ? fb : JSON.parse(v); } catch { return fb; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+// Ingredient purchase prices are saved in this browser so they survive refreshes.
+const ingredientCosts = store.get('bearzIngredientCosts', {});
+
+function saveIngredientCosts() {
+  store.set('bearzIngredientCosts', ingredientCosts);
+}
+
+// Custom menu prices are saved in this browser so they survive refreshes.
+const savedPrices = store.get('bearzMenuPrices', {});
+for (const item of ITEM_ORDER) {
+  const v = Number(savedPrices[item]);
+  if (Number.isFinite(v) && v >= 0) price[item] = v;
+}
+
+function saveMenuPrices() {
+  store.set('bearzMenuPrices', Object.fromEntries(ITEM_ORDER.map(item => [item, price[item]])));
+}
+
+let orders = store.get('bearzOrders', []);
+let showRawPrep = true;
+
+function expandToBase(name, amount, out, chain=[]) {
+  const rule = PREP_RULES[name];
+  if (!rule || chain.includes(name)) {
+    out[name] = (out[name] || 0) + amount;
+    return;
+  }
+  for (const [child, mult] of Object.entries(rule))
+    expandToBase(child, amount * mult, out, [...chain, name]);
+}
+
+function baseIngredientsForItem(item) {
+  const out = {};
+  const def = ITEMS[item];
+  if (!def) return out;
+  for (const [name, amount] of Object.entries(def.ings)) expandToBase(name, amount, out);
+  return out;
+}
+
+function allBaseIngredients() {
+  const names = new Set();
+  for (const item of ITEM_ORDER)
+    for (const name of Object.keys(baseIngredientsForItem(item))) names.add(name);
+  return [...names].sort((a,b) => a.localeCompare(b));
+}
+
+function ingredientCostValue(name) {
+  const v = Number(ingredientCosts[name]);
+  return Number.isFinite(v) && v >= 0 ? v : null;
+}
+
+function recipeCostInfo(item) {
+  const base = baseIngredientsForItem(item);
+  let cost = 0;
+  const missing = [];
+  for (const [name, amount] of Object.entries(base)) {
+    const unit = ingredientCostValue(name);
+    if (unit === null) missing.push(name);
+    else cost += unit * amount;
+  }
+  return { base, cost, missing };
+}
+
+/* ---------- build menu ---------- */
+const menuEl = document.getElementById('menu');
+for (const [cat, items] of Object.entries(MENU)) {
+  const parts = cat.split(' '); const emoji = parts.pop(); const name = parts.join(' ');
+  const section = document.createElement('section');
+  section.className = 'cat-section';
+  section.innerHTML = `
+    <div class="cat-head"><span class="cat-emoji" aria-hidden="true">${emoji}</span><h2>${name}</h2><span class="rule"></span></div>
+    <div class="menu-grid"></div>`;
+  const grid = section.querySelector('.menu-grid');
+
+  for (const [item, def] of Object.entries(items)) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.item = item;
+    card.innerHTML = `
+      <div class="top">
+        <h3>${item}</h3>
+        <span class="price-tag" data-tag>${money(price[item])}</span>
+        <span class="price-edit">$<input type="number" min="0" step="1" value="${price[item]}" inputmode="numeric" aria-label="price of ${item}"></span>
+      </div>
+      <p class="ing">${Object.entries(def.ings).map(([ing,n]) => `${ing} ×${n}`).join(' · ')}<br><span style="opacity:.78">${def.desc || ''}</span></p>
+      <div class="stepper">
+        <button type="button" data-d="-1" aria-label="one less ${item}">−</button>
+        <input type="number" min="0" max="999" value="0" inputmode="numeric" aria-label="quantity of ${item}">
+        <button type="button" data-d="1" aria-label="one more ${item}">+</button>
+      </div>`;
+    grid.appendChild(card);
+
+    const qInput = card.querySelector('.stepper input');
+    card.querySelectorAll('.stepper button').forEach(b =>
+      b.addEventListener('click', () => setQty(item, qty[item] + Number(b.dataset.d), card, qInput))
+    );
+    qInput.addEventListener('input', () => setQty(item, parseInt(qInput.value,10) || 0, card, qInput, true));
+
+    const pInput = card.querySelector('.price-edit input');
+    const pTag = card.querySelector('[data-tag]');
+    pInput.addEventListener('input', () => {
+      const v = Number(pInput.value);
+      price[item] = Number.isFinite(v) ? Math.max(0, Math.round(v)) : 0;
+      pTag.textContent = money(price[item]);
+      saveMenuPrices();
+      render();
+      if (document.body.classList.contains('manager')) renderManager();
+      if (document.body.classList.contains('profit')) renderProfit();
+    });
+  }
+  menuEl.appendChild(section);
+}
+
+/* ---------- toggles ---------- */
+document.getElementById('priceToggle').addEventListener('click', e => {
+  const editing = document.body.classList.toggle('pricing');
+  e.currentTarget.classList.toggle('on', editing);
+  e.currentTarget.textContent = editing ? "✓ Done editing prices" : "💲 Edit prices";
+  document.getElementById('toolbarHint').textContent = editing
+    ? "change any food or drink price — changes save automatically"
+    : "direct recipe ingredients + raw/base stock are calculated automatically";
+});
+
+document.getElementById('prepToggle').addEventListener('click', e => {
+  showRawPrep = !showRawPrep;
+  document.getElementById('rawPrepBlock').style.display = showRawPrep ? 'block' : 'none';
+  e.currentTarget.classList.toggle('on', !showRawPrep);
+  e.currentTarget.textContent = showRawPrep ? "🧺 Hide raw prep" : "🧺 Show raw prep";
+});
+
+const viewToggle = document.getElementById('viewToggle');
+const profitToggle = document.getElementById('profitToggle');
+
+profitToggle.addEventListener('click', () => {
+  const opening = !document.body.classList.contains('profit');
+  document.body.classList.remove('manager');
+  document.body.classList.toggle('profit', opening);
+  viewToggle.classList.remove('on');
+  viewToggle.textContent = "📊 Manager overview";
+  profitToggle.classList.toggle('on', opening);
+  profitToggle.textContent = opening ? "📋 Back to orders" : "💰 Profit calculator";
+  document.getElementById('pageTitle').textContent = opening ? "Profit Calculator" : "Order Calculator";
+  document.getElementById('pageTag').textContent = opening
+    ? "enter ingredient costs — see profit, loss and margin for every food & drink"
+    : "pick the order — food & drink prices can be edited · exact recipe quantities included";
+  document.getElementById('toolbarHint').textContent = opening
+    ? "ingredient costs save automatically and use the full raw/base prep chain"
+    : "direct recipe ingredients + raw/base stock are calculated automatically";
+  if (opening) renderProfit();
+});
+
+viewToggle.addEventListener('click', () => {
+  document.body.classList.remove('profit');
+  profitToggle.classList.remove('on');
+  profitToggle.textContent = "💰 Profit calculator";
+  const mgr = document.body.classList.toggle('manager');
+  viewToggle.classList.toggle('on', mgr);
+  viewToggle.textContent = mgr ? "📋 Take orders" : "📊 Manager overview";
+  document.getElementById('pageTitle').textContent = mgr ? "Manager Overview" : "Order Calculator";
+  document.getElementById('pageTag').textContent = mgr
+    ? "running totals from every order logged on this device ✧"
+    : "pick the order — food & drink prices can be edited · exact recipe quantities included";
+  document.getElementById('toolbarHint').textContent = mgr
+    ? "review logged orders and revenue"
+    : "direct recipe ingredients + raw/base stock are calculated automatically";
+  if (mgr) renderManager();
+});
+
+/* ---------- ticket ---------- */
+function setQty(item, n, card, input, fromTyping=false) {
+  n = Math.max(0, Math.min(999, n));
+  qty[item] = n;
+  if (!fromTyping) input.value = n;
+  card.classList.toggle('active', n > 0);
+  render();
+}
+function ingredientTotals() {
+  const t = {};
+  for (const [item, def] of Object.entries(ITEMS)) {
+    if (qty[item] <= 0) continue;
+    for (const [ing, perItem] of Object.entries(def.ings))
+      t[ing] = (t[ing] || 0) + (perItem * qty[item]);
+  }
+  return t;
+}
+function baseIngredientTotals() {
+  const out = {};
+  for (const [name, amount] of Object.entries(ingredientTotals())) expandToBase(name, amount, out);
+  return out;
+}
+function orderedItems(){ return ITEM_ORDER.filter(i => qty[i] > 0); }
+function tipValue(){ const v = parseFloat(document.getElementById('tipAmount').value); return isNaN(v) ? 0 : Math.max(0, v); }
+function grandTotal(){ return orderedItems().reduce((s,i) => s + price[i]*qty[i], 0) + tipValue(); }
+
+function render() {
+  const items = orderedItems();
+  const orderEl = document.getElementById('orderLines');
+  const totalsEl = document.getElementById('orderTotals');
+  const tip = tipValue();
+
+  if (!items.length && !tip) {
+    orderEl.innerHTML = `<div class="r-empty">nothing on the ticket yet…<br>add some menu items! (˶˃ ᵕ ˂˶)</div>`;
+    totalsEl.innerHTML = "";
+  } else {
+    orderEl.innerHTML = `<p class="r-sect">Order</p>` + items.map(item => {
+      const sub = price[item] * qty[item];
+      const note = `<div class="r-note">${qty[item]} recipe craft${qty[item] === 1 ? "" : "s"}</div>`;
+      return `<div class="r-line"><span>${item} <span class="qty">×${qty[item]}</span></span><span class="dots"></span><span class="money">${money(sub)}</span></div>${note}`;
+    }).join('') +
+    (tip ? `<div class="r-line"><span>tip / extra</span><span class="dots"></span><span class="money">${money(tip)}</span></div>` : "");
+    totalsEl.innerHTML = `<hr class="dashes"><div class="r-total grand"><span>ORDER TOTAL</span><span>${money(grandTotal())}</span></div>`;
+  }
+
+  const t = ingredientTotals();
+  const entries = Object.entries(t).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
+  document.getElementById('ingLines').innerHTML = entries.length
+    ? entries.map(([ing,n]) => `<div class="r-line"><span>${ing}</span><span class="dots"></span><span class="qty">×${n}</span></div>`).join('')
+    : `<div class="r-empty" style="padding:8px">—</div>`;
+  document.getElementById('totalCount').textContent = entries.reduce((s,[,n]) => s+n, 0);
+
+  const raw = Object.entries(baseIngredientTotals()).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
+  document.getElementById('rawIngLines').innerHTML = raw.length
+    ? raw.map(([ing,n]) => `<div class="r-line"><span>${ing}</span><span class="dots"></span><span class="qty">×${n}</span></div>`).join('')
+    : `<div class="r-empty" style="padding:8px">—</div>`;
+}
+document.getElementById('tipAmount').addEventListener('input', render);
+
+function clearTicket() {
+  document.querySelectorAll('#orderView .card').forEach(card => {
+    const item = card.dataset.item;
+    qty[item] = 0;
+    card.querySelector('.stepper input').value = 0;
+    card.classList.remove('active');
+  });
+  document.getElementById('customerName').value = "";
+  document.getElementById('tipAmount').value = "";
+  render();
+}
+document.getElementById('clearBtn').addEventListener('click', clearTicket);
+
+/* ---------- log order ---------- */
+document.getElementById('logBtn').addEventListener('click', e => {
+  const items = orderedItems();
+  const tip = tipValue();
+  if (!items.length && !tip) { e.target.textContent = "nothing to log!"; setTimeout(()=>e.target.textContent="✧ Log order to overview",1400); return; }
+  const rec = {
+    ts: Date.now(),
+    date: new Date().toLocaleDateString(),
+    customer: document.getElementById('customerName').value.trim() || "—",
+    employee: document.getElementById('serverName').value.trim() || "—",
+    tip,
+    total: grandTotal(),
+    items: Object.fromEntries(items.map(i => [i, qty[i]])),
+    prices: Object.fromEntries(items.map(i => [i, price[i]]))
+  };
+  orders.push(rec);
+  store.set('bearzOrders', orders);
+  e.target.textContent = "Logged! ✧";
+  setTimeout(() => e.target.textContent = "✧ Log order to overview", 1400);
+  clearTicket();
+});
+
+/* ---------- copy & discord ---------- */
+function buildTicketText() {
+  const items = orderedItems();
+  const tip = tipValue();
+  if (!items.length && !tip) return null;
+  const orderTxt = items.map(item => {
+    const sub = price[item] * qty[item];
+    return `${item} x${qty[item]}  ${money(sub)}`;
+  }).join("\n") + (tip ? `${items.length?"\n":""}tip/extra  ${money(tip)}` : "");
+  const ings = Object.entries(ingredientTotals()).sort((a,b)=>b[1]-a[1]).map(([i,n]) => `${i} x${n}`).join("\n");
+  const raw = Object.entries(baseIngredientTotals()).sort((a,b)=>b[1]-a[1]).map(([i,n]) => `${i} x${n}`).join("\n");
+  return {
+    orderTxt, ings, raw, total: grandTotal(),
+    server: document.getElementById('serverName').value.trim(),
+    customer: document.getElementById('customerName').value.trim()
+  };
+}
+document.getElementById('copyBtn').addEventListener('click', async e => {
+  const t = buildTicketText();
+  if (!t) return;
+  const head = `El Bears Tamalas order${t.customer ? ` for ${t.customer}` : ""}${t.server ? ` — taken by ${t.server}` : ""}:`;
+  const text = `${head}\n${t.orderTxt}\nORDER TOTAL: ${money(t.total)}` +
+    (t.ings ? `\n\nRecipe ingredients needed:\n${t.ings}` : "") +
+    (t.raw ? `\n\nRaw / base stock needed:\n${t.raw}` : "");
+  try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied! ✧"; }
+  catch { e.target.textContent = "Copy failed"; }
+  setTimeout(() => e.target.textContent = "Copy ticket", 1500);
+});
+
+const webhookInput = document.getElementById('webhookUrl');
+const discordBtn = document.getElementById('discordBtn');
+const webhookHint = document.getElementById('webhookHint');
+try { const saved = localStorage.getItem('bearzWebhook'); if (saved) webhookInput.value = saved; } catch {}
+webhookInput.addEventListener('change', () => { try { localStorage.setItem('bearzWebhook', webhookInput.value.trim()); } catch {} });
+
+discordBtn.addEventListener('click', async () => {
+  const url = webhookInput.value.trim();
+  const ok = /^https:\/\/(discord\.com|discordapp\.com|ptb\.discord\.com|canary\.discord\.com)\/api\/webhooks\//.test(url);
+  if (!ok) { webhookHint.textContent = "that doesn't look like a Discord webhook URL"; return; }
+  const t = buildTicketText();
+  if (!t) { webhookHint.textContent = "add some items to the ticket first"; return; }
+  const embed = {
+    title: "🍽️ El Bears Tamalas — Order Ticket" + (t.customer ? ` · ${t.customer}` : ""),
+    color: 0x19D2E3,
+    description: "```\n" + t.orderTxt + "\n```",
+    fields: [{ name: "Order total", value: "**" + money(t.total) + "**", inline: true }],
+    footer: { text: (t.server ? "taken by " + t.server + " · " : "") + "custom food & drink pricing" },
+    timestamp: new Date().toISOString()
+  };
+  if (t.ings) embed.fields.push({ name: "Recipe ingredients needed", value: "```\n" + t.ings + "\n```", inline: false });
+  if (t.raw) embed.fields.push({ name: "Raw / base stock needed", value: "```\n" + t.raw + "\n```", inline: false });
+  discordBtn.disabled = true; discordBtn.textContent = "Sending…";
+  try {
+    const res = await fetch(url, { method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ username:"El Bears Tamalas Ticket", embeds:[embed] }) });
+    if (res.ok) { discordBtn.textContent = "Sent! ✧"; webhookHint.textContent = "ticket delivered to your Discord channel"; }
+    else { discordBtn.textContent = "Failed"; webhookHint.textContent = "Discord said no (" + res.status + ") — check the webhook URL"; }
+  } catch { discordBtn.textContent = "Failed"; webhookHint.textContent = "couldn't reach Discord — check your connection"; }
+  setTimeout(() => { discordBtn.textContent = "Send ticket to Discord"; discordBtn.disabled = false; }, 2000);
+});
+
+/* ---------- profit calculator ---------- */
+const costGrid = document.getElementById('costGrid');
+
+function buildCostInputs() {
+  costGrid.innerHTML = allBaseIngredients().map(name => {
+    const current = ingredientCostValue(name);
+    return `<div class="cost-row">
+      <label>${esc(name)}<small>cost per 1 unit</small></label>
+      <div class="cost-input-wrap"><span>$</span><input class="cost-input" data-cost-name="${esc(name)}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="${current === null ? '' : current}"></div>
+    </div>`;
+  }).join('');
+
+  costGrid.querySelectorAll('.cost-input').forEach(input => {
+    input.addEventListener('input', () => {
+      const name = input.dataset.costName;
+      if (input.value.trim() === '') delete ingredientCosts[name];
+      else {
+        const v = Number(input.value);
+        if (Number.isFinite(v) && v >= 0) ingredientCosts[name] = v;
+      }
+      saveIngredientCosts();
+      renderProfit(false);
+    });
+  });
+}
+
+function renderProfit(rebuildInputs=true) {
+  if (rebuildInputs || !costGrid.children.length) buildCostInputs();
+
+  const rows = [];
+  const missingAll = new Set();
+  for (const item of ITEM_ORDER) {
+    const info = recipeCostInfo(item);
+    info.missing.forEach(x => missingAll.add(x));
+    const sell = price[item] || 0;
+    const complete = info.missing.length === 0;
+    const profitValue = complete ? sell - info.cost : null;
+    const margin = complete && sell > 0 ? (profitValue / sell) * 100 : null;
+    rows.push({ item, sell, ...info, complete, profitValue, margin });
+  }
+
+  document.getElementById('profitRows').innerHTML = rows.map(r => {
+    const details = Object.entries(r.base).map(([name,n]) => `${esc(name)} ×${n}`).join(' · ');
+    let statusClass = 'neutral', profitText = 'Need costs', marginText = '—';
+    if (r.complete) {
+      statusClass = r.profitValue > 0 ? 'good' : r.profitValue < 0 ? 'bad' : 'neutral';
+      profitText = `${r.profitValue >= 0 ? '+' : '−'}${money(Math.abs(r.profitValue))}`;
+      marginText = r.sell > 0 ? `${r.margin.toFixed(1)}%` : '—';
+    }
+    return `<tr>
+      <td><strong>${esc(r.item)}</strong></td>
+      <td><div class="recipe-detail">${details || '—'}</div></td>
+      <td class="num"><span class="money">${money(r.sell)}</span></td>
+      <td class="num">${r.complete ? money(r.cost) : '<span class="neutral">—</span>'}</td>
+      <td class="num"><span class="profit-pill ${statusClass}">${profitText}</span></td>
+      <td class="num"><span class="${statusClass}">${marginText}</span></td>
+    </tr>`;
+  }).join('');
+
+  const completeRows = rows.filter(r => r.complete);
+  const lossRows = completeRows.filter(r => r.profitValue < 0);
+  const best = completeRows.slice().sort((a,b) => b.profitValue - a.profitValue)[0];
+  const averageProfit = completeRows.length ? completeRows.reduce((s,r)=>s+r.profitValue,0)/completeRows.length : null;
+  const marginRows = completeRows.filter(r => r.sell > 0);
+  const averageMargin = marginRows.length ? marginRows.reduce((s,r)=>s+r.margin,0)/marginRows.length : null;
+
+  document.getElementById('profitBest').textContent = best ? `${best.item} · ${best.profitValue >= 0 ? '+' : '−'}${money(Math.abs(best.profitValue))}` : '—';
+  document.getElementById('profitAverage').textContent = averageProfit === null ? '—' : `${averageProfit >= 0 ? '+' : '−'}${money(Math.abs(averageProfit))}`;
+  document.getElementById('profitMargin').textContent = averageMargin === null ? '—' : `${averageMargin.toFixed(1)}%`;
+  document.getElementById('profitLossCount').textContent = lossRows.length.toString();
+
+  const missingBox = document.getElementById('profitMissing');
+  if (missingAll.size) {
+    missingBox.style.display = 'block';
+    missingBox.innerHTML = `<strong>Still need costs for ${missingAll.size} ingredient${missingAll.size===1?'':'s'}:</strong> ${[...missingAll].sort((a,b)=>a.localeCompare(b)).map(esc).join(', ')}. Recipes using these items stay marked “Need costs” until every required price is entered.`;
+  } else {
+    missingBox.style.display = 'none';
+    missingBox.innerHTML = '';
+  }
+}
+
+document.getElementById('clearCostsBtn').addEventListener('click', () => {
+  if (!confirm('Clear every saved ingredient cost?')) return;
+  for (const key of Object.keys(ingredientCosts)) delete ingredientCosts[key];
+  saveIngredientCosts();
+  renderProfit(true);
+});
+
+/* ---------- manager view ---------- */
+function renderManager() {
+  const hasOrders = orders.length > 0;
+  document.getElementById('emptyLog').style.display = hasOrders ? "none" : "block";
+  document.querySelectorAll('#managerView .panel').forEach(p => p.style.display = hasOrders ? "block" : "none");
+
+  let revenue = 0, itemCount = 0;
+  const byEmp = {}, byItem = {};
+  for (const o of orders) {
+    revenue += o.total;
+    const emp = (o.employee || "—").trim() || "—";
+    byEmp[emp] = byEmp[emp] || { orders:0, revenue:0 };
+    byEmp[emp].orders++; byEmp[emp].revenue += o.total;
+    for (const [item, n] of Object.entries(o.items || {})) {
+      itemCount += n;
+      byItem[item] = byItem[item] || { qty:0, revenue:0 };
+      byItem[item].qty += n;
+      const soldAt = Number(o.prices?.[item]);
+      byItem[item].revenue += n * (Number.isFinite(soldAt) ? soldAt : (price[item] ?? 0));
+    }
+  }
+  document.getElementById('statRevenue').textContent = money(revenue);
+  document.getElementById('statOrders').textContent = orders.length;
+  document.getElementById('statItems').textContent = itemCount.toLocaleString();
+  const topItem = Object.entries(byItem).sort((a,b)=>b[1].qty-a[1].qty)[0];
+  document.getElementById('statTop').textContent = topItem ? `${topItem[0]} ×${topItem[1].qty}` : "—";
+
+  const empEntries = Object.entries(byEmp).sort((a,b)=>b[1].revenue-a[1].revenue);
+  const maxEmpRev = Math.max(1, ...empEntries.map(([,v])=>v.revenue));
+  document.getElementById('empRows').innerHTML = empEntries.map(([emp,v]) => `
+    <tr><td>${esc(emp)}</td><td class="num">${v.orders}</td><td class="num"><span class="money">${money(v.revenue)}</span></td>
+    <td><div class="bar"><i style="width:${(v.revenue/maxEmpRev*100).toFixed(1)}%"></i></div></td></tr>`).join('');
+
+  const itemEntries = Object.entries(byItem).sort((a,b)=>b[1].qty-a[1].qty);
+  const maxQty = Math.max(1, ...itemEntries.map(([,v])=>v.qty));
+  document.getElementById('itemRows').innerHTML = itemEntries.map(([item,v]) => `
+    <tr><td>${esc(item)}</td><td class="num">${v.qty}</td><td class="num"><span class="money">${money(v.revenue)}</span></td>
+    <td><div class="bar"><i style="width:${(v.qty/maxQty*100).toFixed(1)}%"></i></div></td></tr>`).join('');
+
+  document.getElementById('logRows').innerHTML = [...orders].reverse().map(o => `
+    <tr><td>${esc(o.date)}</td><td>${esc(o.customer)}</td><td>${esc(o.employee)}</td>
+    <td class="items-mini">${Object.entries(o.items||{}).map(([i,n])=>`${esc(i)} ×${n}`).join(", ") || "—"}${o.tip?`${Object.keys(o.items||{}).length?", ":""}tip ${money(o.tip)}`:""}</td>
+    <td class="num"><span class="money">${money(o.total)}</span></td></tr>`).join('');
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+document.getElementById('csvBtn').addEventListener('click', () => {
+  if (!orders.length) return;
+  const q = s => `"${String(s).replace(/"/g,'""')}"`;
+  const header = ["Date","Customer","Employee","Amount","Tip",...ITEM_ORDER].map(q).join(",");
+  const rows = orders.map(o =>
+    [o.date, o.customer, o.employee, o.total, o.tip || 0, ...ITEM_ORDER.map(i => o.items?.[i] || "")].map(q).join(",")
+  );
+  const blob = new Blob([header + "\n" + rows.join("\n")], { type: "text/csv" });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = "bearz-kitchen-orders.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById('wipeBtn').addEventListener('click', () => {
+  if (!orders.length) return;
+  if (confirm("Clear ALL logged orders on this device? This can't be undone — export the CSV first if you need it!")) {
+    orders = [];
+    store.set('bearzOrders', orders);
+    renderManager();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
